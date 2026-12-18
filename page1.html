@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For S ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffe4ef, #f7b5d0, #fce4ec);
+    font-family: Georgia, serif;
+}
+
+/* BACKGROUND */
+
+#garden {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.garden-flower {
+    position: absolute;
+    animation: float 5s ease-in-out infinite;
+    opacity: 0.8;
+    filter: drop-shadow(0 3px 5px #d66a9a);
+}
+
+/* TITLE */
+
+.message {
+    position: absolute;
+    top: 5%;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+    color: #a52d60;
+}
+
+.message h1 {
+    font-size: clamp(35px, 7vw, 60px);
+    font-style: italic;
+    text-shadow: 0 0 15px white;
+}
+
+.message p {
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+/* SCENE */
+
+.scene {
+    position: absolute;
+    width: 400px;
+    height: 520px;
+    left: 50%;
+    bottom: 2%;
+    transform: translateX(-50%);
+}
+
+/* HEART */
+
+.heart {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 75px;
+    height: 75px;
+    background: #ed3479;
+    transform: translateX(-50%) rotate(-45deg);
+    z-index: 8;
+    animation: heartbeat 1.5s infinite;
+    box-shadow: 0 0 30px #ff438c;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    background: #ed3479;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -37px;
+}
+
+.heart::after {
+    left: 37px;
+}
+
+.heart span {
+    position: absolute;
+    z-index: 10;
+    top: 17px;
+    left: 32px;
+    transform: rotate(45deg);
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* STEMS */
+
+.stems {
+    position: absolute;
+    width: 260px;
+    height: 300px;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 6px;
+    height: 280px;
+    background: linear-gradient(#8acb72, #267442);
+    border-radius: 20px;
+    transform-origin: bottom;
+}
+
+.stem:nth-child(1) { transform: rotate(-50deg); }
+.stem:nth-child(2) { transform: rotate(-40deg); }
+.stem:nth-child(3) { transform: rotate(-30deg); }
+.stem:nth-child(4) { transform: rotate(-20deg); }
+.stem:nth-child(5) { transform: rotate(-10deg); }
+.stem:nth-child(6) { transform: rotate(10deg); }
+.stem:nth-child(7) { transform: rotate(20deg); }
+.stem:nth-child(8) { transform: rotate(30deg); }
+.stem:nth-child(9) { transform: rotate(40deg); }
+.stem:nth-child(10) { transform: rotate(50deg); }
+
+/* LILIES */
+
+.flowers {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    width: 100%;
+    height: 290px;
+    z-index: 4;
+}
+
+.lily {
+    position: absolute;
+    font-size: 65px;
+    animation: bloom 3s ease-in-out infinite alternate;
+    filter: drop-shadow(0 5px 8px #ac547766);
+}
+
+.l1 { left: 5px; top: 130px; }
+.l2 { left: 65px; top: 65px; }
+.l3 { left: 120px; top: 115px; }
+.l4 { left: 180px; top: 50px; }
+.l5 { left: 250px; top: 120px; }
+.l6 { left: 305px; top: 160px; }
+.l7 { left: 35px; top: 210px; }
+.l8 { left: 100px; top: 190px; }
+.l9 { left: 165px; top: 180px; }
+.l10 { left: 225px; top: 215px; }
+.l11 { left: 280px; top: 230px; }
+.l12 { left: 140px; top: 5px; }
+.l13 { left: 220px; top: 5px; }
+.l14 { left: 80px; top: 5px; }
+
+/* BUCKET */
+
+.bucket {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 180px;
+    z-index: 6;
+}
+
+.bucket-top {
+    position: absolute;
+    top: 0;
+    width: 250px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(#ffd0df, #c34c7b);
+    border: 5px solid #a63260;
+    z-index: 2;
+}
+
+.bucket-body {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    width: 230px;
+    height: 155px;
+    background: linear-gradient(
+        90deg,
+        #a32e5c,
+        #ed91b2,
+        #b63d70
+    );
+    clip-path: polygon(0 0, 100% 0, 83% 100%, 17% 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-shadow: 0 2px 5px #8b1644;
+}
+
+.bucket-body h2 {
+    font-size: 25px;
+    letter-spacing: 5px;
+}
+
+.bucket-body .symbol {
+    font-size: 48px;
+}
+
+.bucket-bottom {
+    position: absolute;
+    bottom: 7px;
+    left: 45px;
+    width: 160px;
+    height: 15px;
+    background: #872346;
+    border-radius: 50%;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+@keyframes bloom {
+    from {
+        transform: scale(.9) rotate(-7deg);
+    }
+    to {
+        transform: scale(1.12) rotate(7deg);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        scale: 1;
+    }
+    50% {
+        scale: 1.12;
+    }
+}
+
+/* FALLING PETALS */
+
+.petal {
+    position: absolute;
+    top: -50px;
+    z-index: 15;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 450px) {
+    .scene {
+        transform: translateX(-50%) scale(.82);
+        transform-origin: bottom center;
+    }
+
+    .message p {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="garden"></div>
+
+<div class="message">
+    <h1>For You ❤️</h1>
+    <p>A thousand lilies, one special letter...</p>
+</div>
+
+<div class="scene">
+
+    <div class="heart">
+        <span>S</span>
+    </div>
+
+    <div class="stems">
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+    </div>
+
+    <div class="flowers">
+        <div class="lily l1">🌸</div>
+        <div class="lily l2">🤍</div>
+        <div class="lily l3">🌸</div>
+        <div class="lily l4">🤍</div>
+        <div class="lily l5">🌸</div>
+        <div class="lily l6">🤍</div>
+        <div class="lily l7">🌸</div>
+        <div class="lily l8">🤍</div>
+        <div class="lily l9">🌸</div>
+        <div class="lily l10">🤍</div>
+        <div class="lily l11">🌸</div>
+        <div class="lily l12">🤍</div>
+        <div class="lily l13">🌸</div>
+        <div class="lily l14">🤍</div>
+    </div>
+
+    <div class="bucket">
+        <div class="bucket-top"></div>
+
+        <div class="bucket-body">
+            <h2>FOR Sabina</h2>
+            <div class="symbol">♥</div>
+        </div>
+
+        <div class="bucket-bottom"></div>
+    </div>
+
+</div>
+
+<script>
+const garden = document.getElementById("garden");
+
+// Flowers everywhere
+for (let i = 0; i < 85; i++) {
+    const flower = document.createElement("div");
+
+    flower.className = "garden-flower";
+
+    flower.innerHTML = ["🌸", "🤍", "🌷", "🌺"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    flower.style.left = Math.random() * 100 + "%";
+    flower.style.top = Math.random() * 100 + "%";
+    flower.style.fontSize = (18 + Math.random() * 30) + "px";
+    flower.style.animationDelay = Math.random() * 5 + "s";
+    flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+    garden.appendChild(flower);
+}
+
+// Falling flower petals
+function createPetal() {
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+    petal.innerHTML = ["🌸", "🌷", "🤍"][
+        Math.floor(Math.random() * 3)
+    ];
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (15 + Math.random() * 20) + "px";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    garden.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 10000);
+}
+
+setInterval(createPetal, 400);
+</script>
+
+</body>
+</html>
